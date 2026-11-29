@@ -13,7 +13,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10'
-      - run: gradle build--stacktrace
+      - run: gradle build --stacktrace
         working-directory: mod
       - uses: actions/upload-artifact@v4
         with:
