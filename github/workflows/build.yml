@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o cubeplayer.zip -d mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+      - run: gradle build--stacktrace
+        working-directory: mod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cubeplayer-mod
+          path: mod/build/libs/*.jar
