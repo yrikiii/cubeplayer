@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "cubeplayer",
+  "version": "1.0.0",
+  "name": "Cube Player",
+  "description": "Игрок из маленьких кубиков",
+  "environment": "client",
+  "entrypoints": { "client": ["ru.cubeplayer.CubePlayerClient"] },
+  "mixins": ["cubeplayer.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1",
+    "fabric-api": "*",
+    "java": ">=17"
+  }
+}
